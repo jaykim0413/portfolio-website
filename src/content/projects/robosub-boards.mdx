@@ -2,20 +2,27 @@
 title: RoboSub filter and power boards
 chipLabel: [RoboSub boards]
 order: 2
-summary: Two PCBs for an autonomous submarine. One separates hydrophone signals by frequency, and the other powers an extra motor.
-role: Electrical team member
+summary: A hydrophone filter that separates four frequencies, and a 12 V converter for an extra motor.
+lead: Two boards for an autonomous submarine. One helps it recognize sounds underwater, and the other powers an additional motor.
 context: RoboSub, iRobotics
 period: Aug 2025 – present
 tools: [KiCad, Analog filters, Power electronics]
+work: [Schematic, PCB layout]
 links:
   - label: Team electrical repository
     url: https://github.com/illini-robosub/Electrical-Robosub
 ---
+import Finding from '../../components/Finding.astro';
+import KeyFigure from '../../components/KeyFigure.astro';
 
-## Hydrophone filter board
+<Finding title="Four frequencies, separated in hardware">
+The submarine listens through hydrophones. I designed 2-layer band-pass filter boards that split the amplified signal into four bands. They feed an ADC front end, so a particular frequency can trigger an operation.
 
-The submarine listens for underwater pingers through hydrophones. I designed 2-layer band-pass filter boards that take the amplified signal and isolate four bands, at 25, 30, 35 and 40 kHz. The outputs feed an ADC front end, so the sub can trigger an operation when it hears a particular frequency.
+<KeyFigure slot="figure">25, 30, 35<br />and 40 kHz</KeyFigure>
+</Finding>
 
-## Boost converter board
+<Finding title="Power for one more motor">
+I designed a 2-layer boost converter board that steps the battery's 5 V up to 12 V to drive an additional motor.
 
-I also designed a 2-layer boost converter that steps 5 V up to 12 V at 2 A, to drive an additional motor.
+<KeyFigure slot="figure">5 V in,<br />12 V at 2 A out</KeyFigure>
+</Finding>

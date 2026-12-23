@@ -1,31 +1,31 @@
 ---
-title: Dental X-ray segmentation
-chipLabel: [X-ray, segmentation]
+title: Dental X‑ray segmentation
+chipLabel: [X‑ray, segmentation]
 order: 4
-summary: A deep learning model that outlines two structures surgeons need to avoid when placing dental implants. Published at an ECCV 2024 workshop.
-role: First author
+summary: A deep learning model for implant planning, published at an ECCV 2024 workshop.
+lead: A deep learning model that outlines two structures surgeons need to avoid when placing dental implants. I'm the first author of the paper.
 context: BioImage Computing Workshop, ECCV 2024
 period: Sep 2023 – Oct 2024
 tools: [PyTorch, U-Net, CBAM, NumPy]
+work: [Dataset, Model, Augmentation, Paper]
 links:
   - label: Read the paper
     url: https://doi.org/10.1007/978-3-031-91721-9_17
 ---
+import Finding from '../../components/Finding.astro';
 
-## The problem
+<Finding title="Two structures that are hard to see">
+Panoramic X-rays are a common first look before implant surgery. The maxillary sinus and the mandibular canal matter most for planning, and both are hard to outline reliably. We built a labeled dataset for the two.
+</Finding>
 
-Panoramic X-rays are a common first look before implant surgery. The maxillary sinus and the mandibular canal matter most for planning, and both are hard to outline reliably.
+<Finding title="Attention cut the false positives">
+We added a Convolutional Block Attention Module (CBAM) to a U-Net, which helps the network focus on the relevant anatomy.
+</Finding>
 
-## The approach
+<Finding title="It held up on another dataset">
+We tested on a separate open dataset, then adapted the CutMix augmentation to this task, which reduced false negatives. The model had the best test performance of those we compared on our dataset, and it generalized well to the external one.
+</Finding>
 
-- **Data.** We built a labeled dataset of panoramic X-rays for the two structures.
-- **Model.** We added a Convolutional Block Attention Module (CBAM) to a U-Net. The attention step reduced false positives.
-- **Generalization.** We tested on a separate open dataset, then adapted the CutMix augmentation to this task, which reduced false negatives.
-
-## The result
-
-The model had the best test performance of those we compared on our dataset, and it held up on the external one.
-
-## Citation
-
+<Finding title="Citation">
 Kim, J.W., Bae, S. (2025). Generalized Segmentation for Maxillary Sinus and Mandibular Canal in Panoramic X-Rays. In: Computer Vision – ECCV 2024 Workshops. Lecture Notes in Computer Science, vol 15638. Springer, Cham.
+</Finding>

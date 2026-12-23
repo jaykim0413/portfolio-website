@@ -48,7 +48,7 @@ const h2 = 'border-t-2 border-ink pt-3 text-lg';
 <Base title="Résumé" description="Résumé of Jay Won Kim, electrical engineering student.">
   <div class="wrap pt-16 print:max-w-none print:p-0">
     <header class="mb-10 print:mb-3">
-      <h1 class="wide-type text-4xl"><span class="print:hidden">Résumé</span><span class="hidden print:inline">{site.name}</span></h1>
+      <h1 class="text-4xl"><span class="print:hidden">Résumé</span><span class="hidden print:inline">{site.name}</span></h1>
       <p class="mt-3 hidden text-sm print:block">
         {[site.email, ...site.links.slice(0, 2).map((l) => l.url.replace(/^https:\/\/(www\.)?/, ''))].filter(Boolean).join('  |  ')}
       </p>

@@ -1,0 +1,38 @@
+---
+/** Horizontal bars measured against a limit line. Bars show size; `negative` only affects the printed sign. */
+interface Props {
+  title: string;
+  rows: [label: string, value: number][];
+  limit: number;
+  note: string;
+  max: number;
+  negative?: boolean;
+}
+const { title, rows, limit, note, max, negative = false } = Astro.props;
+const show = (v: number) => (v === 0 ? '0 V' : `${negative ? '−' : ''}${v.toFixed(2)} V`);
+---
+<figure>
+  <figcaption class="mb-3 font-bold">{title} <span class="font-normal text-muted">(simulated)</span></figcaption>
+  <div class="bars">
+    {rows.map(([label, value]) => (
+      <>
+        <span>{label}</span>
+        <div class="cell" aria-hidden="true">
+          <div class="bar" style={`width:${(value / max) * 100}%`}></div>
+          <div class="limit" style={`left:${(limit / max) * 100}%`}></div>
+        </div>
+        <span class="value">{show(value)}</span>
+      </>
+    ))}
+  </div>
+  <p class="note">{note}</p>
+</figure>
+
+<style>
+  .bars { display: grid; grid-template-columns: auto 1fr auto; gap: 0.55rem 1rem; align-items: center; font-size: 0.95rem; line-height: 1.25; }
+  .cell { position: relative; display: flex; align-items: center; height: 1.7rem; }
+  .bar { height: 1.1rem; border-radius: 0 4px 4px 0; background: #0b7a55; }
+  .limit { position: absolute; inset-block: -0.3rem; border-left: 2px dashed #b3402a; }
+  .value { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .note { margin-top: 0.7rem; font-size: 0.88rem; color: #a33620; }
+</style>

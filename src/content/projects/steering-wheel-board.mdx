@@ -2,78 +2,51 @@
 title: Formula SAE steering wheel board
 chipLabel: [Steering, wheel board]
 order: 1
-summary: Schematic, layout and firmware for an electric race car's steering wheel electronics, plus the simulations I'm using to harden the next revision.
-role: Steering wheel board member and software team member
+summary: Schematic, layout and firmware, and simulations of what could break the next one.
+lead: The wheel unplugs from the car, so its electronics have to survive a live supply, a long cable and static. I simulated four failures before laying out the next board.
 context: Illini Electric Motorsports
 period: Aug 2025 – present
 tools: [Altium Designer, STM32, Embedded C, CAN, LTspice]
+work: [Schematic, PCB layout, Bench testing, Firmware, Simulation]
 links:
   - label: Simulation files and results
     url: https://github.com/jaykim0413/iem-swb-ltspice
 ---
-import BusDiagram from '../../components/BusDiagram.astro';
+import Finding from '../../components/Finding.astro';
+import Bars from '../../components/Bars.astro';
+import KeyFigure from '../../components/KeyFigure.astro';
 
-## The first board
+<Finding title="Plugging it in nearly doubles the voltage">
+The cable rings against the wheel's input capacitor. The 3.3 V supply peaks at about 6.1 V, and the chips are only rated to 6.5 V.
 
-I designed the schematic and PCB layout for the steering wheel and dashboard boards. I then built the steering wheel PCB and checked its power delivery on the bench: rail stability, ripple and load response.
+A 0.5 Ω resistor brings the peak down to 4.1 V. A larger capacitor also helps, but pulls almost 19 A through the connector.
 
-On the firmware side, I wrote embedded C on an STM32 to bring up CAN communication and read the rotary encoders. I checked the quadrature signals for duty cycle, phase offset and signal integrity.
+<Bars slot="figure" title="Peak supply voltage at the wheel" max={7} limit={6.5} note="Dashed line: 6.5 V chip limit" rows={[['No fix', 6.14], ['330 µF capacitor', 4.66], ['0.5 Ω resistor', 4.13], ['1 A limiter, 1 µs', 3.94]]} />
+</Finding>
 
-## What the next revision has to survive
+<Finding title="100 Ω settles the clock line">
+Too little resistance and the signal swings below the chip's −0.5 V limit. Too much and it stalls before reaching a valid high.
 
-The 2026–27 wheel comes off the car through a quick disconnect. That puts a connector and a length of harness between the dash and every chip on the wheel, and it means the wheel gets plugged into a live supply.
+The cable hasn't been measured, so the value has to work from 80 to 150 Ω. Of the values I tested, 100 Ω leaves the most even margin.
 
-<BusDiagram>The dash powers the wheel and reads two TXE8124-Q1 I/O expanders over SPI. Every line crosses the quick disconnect.</BusDiagram>
-
-Before layout, I set up LTspice tests for four ways this could go wrong. The harness and some parts haven't been measured or chosen yet, so those values are swept or estimated. Everything below is simulated.
-
-### Plugging into a live supply
-
-The harness inductance rings against the wheel's input capacitor. With 10 µF on the wheel and the worst harness I swept (5 µH, 50 mΩ), the 3.3 V rail peaks at about 6.1 V. The expanders are rated for 6.5 V absolute maximum, which is too close.
-
-<div class="data-table" tabindex="0" role="region" aria-label="Hot-plug results">
-
-| Option | Peak voltage | Peak inrush |
-|---|---|---|
-| 10 µF, no damping | 6.14 V | 4.4 A |
-| 330 µF, no damping | 4.66 V | 18.6 A |
-| 10 µF with 0.5 Ω in series | 4.13 V | 2.8 A |
-| 10 µF, 1 A limiter reacting in 1 µs | 3.94 V | 1.9 A |
-| 10 µF, 1 A limiter reacting in 10 µs | 6.08 V | 4.3 A |
-
+<div slot="figure" class="grid gap-x-10 gap-y-8 sm:grid-cols-2">
+  <Bars title="Swing below zero" negative max={1.35} limit={0.5} note="Must stay left of −0.5 V" rows={[['50 Ω', 1.29], ['90 Ω', 0.45], ['100 Ω', 0.29], ['120 Ω', 0]]} />
+  <Bars title="First step" max={3.5} limit={2.31} note="Must reach 2.31 V" rows={[['50 Ω', 3.28], ['90 Ω', 2.63], ['100 Ω', 2.5], ['120 Ω', 2.28]]} />
 </div>
+</Finding>
 
-A bigger capacitor fixes the voltage and moves the problem to the connector, which would see almost 19 A. The series resistor works, at a cost of about 50 mV with the LEDs on. A current limiter only helps if it reacts faster than the ringing: at 10 µs it does almost nothing.
+<Finding title="Static needs a diode and a resistor">
+An 8 kV strike on a button line drives 24 A into an unprotected chip. A TVS diode with 1 kΩ behind it cuts that to 9 mA. I still need to rerun this with a real diode's model.
 
-### Ringing on the SPI clock
+<KeyFigure slot="figure">24 A into the chip,<br />down to 9 mA</KeyFigure>
+</Finding>
 
-Without termination, the clock swings from −2.7 V to +6.0 V at the far expander. A series resistor at the dash fixes that, but its best value depends on the harness impedance, so I swept 80 to 150 Ω.
+<Finding title="A short in the wheel doesn't stop the dash">
+With a 1 A limit on the wheel's supply, the dash stays at 3.25 V while the wheel is shorted.
 
-<div class="data-table" tabindex="0" role="region" aria-label="SPI termination results">
+<KeyFigure slot="figure">Dash supply holds<br />at 3.25 V</KeyFigure>
+</Finding>
 
-| Series resistor | Worst undershoot | Lowest first step |
-|---|---|---|
-| 50 Ω | −1.29 V | 3.28 V |
-| 90 Ω | −0.45 V | 2.63 V |
-| 100 Ω | −0.29 V | 2.50 V |
-| 120 Ω | about 0 V | 2.28 V |
-
-</div>
-
-The pins allow −0.5 V, and a logic high needs 2.31 V. Too little resistance undershoots. Too much makes the edge pause below the logic-high threshold. Of these values, 100 Ω leaves the most balanced margin on both sides.
-
-### Static discharge on the switches
-
-Static from a driver can discharge straight into a button line. For an 8 kV contact strike with no protection, the model puts 24 A into the chip. A TVS diode at the connector with 1 kΩ in front of the pin cuts that to 9 mA.
-
-The pin still touches 8 V in that model. It uses a generic TVS and a guess at the chip's internal clamp, so I need to rerun it with a real part before trusting it.
-
-### A short at the wheel
-
-If the wheel's supply shorts to the chassis, the dash has to keep running. With a 1 A limit on the wheel's branch, the dash rail stays at 3.25 V and the connector current settles near the limit.
-
-## Still open
-
-- Measure the real harness. Its impedance, inductance and resistance drive most of these results.
-- Pick the current limiter and TVS, then rerun with the manufacturers' models.
-- Compare the simulations with bench measurements on the new board.
+<Finding title="The board before this one">
+I designed the schematic and layout for the steering wheel and dash, built the wheel board, and checked its power on the bench. I also wrote the STM32 firmware for CAN and the rotary encoders.
+</Finding>

@@ -1,0 +1,22 @@
+---
+/** One project page section: the finding as a heading, with an optional chart or key figure beside it. */
+interface Props { title: string }
+const { title } = Astro.props;
+const hasFigure = Astro.slots.has('figure');
+---
+<section class="finding grid grid-cols-1 gap-x-16 gap-y-6 border-b border-rule py-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+  {hasFigure ? (
+    <>
+      <div>
+        <h2 class="mb-3 text-[1.65rem]">{title}</h2>
+        <div class="prose"><slot /></div>
+      </div>
+      <div class="lg:self-center"><slot name="figure" /></div>
+    </>
+  ) : (
+    <>
+      <h2 class="text-[1.65rem]">{title}</h2>
+      <div class="prose"><slot /></div>
+    </>
+  )}
+</section>
