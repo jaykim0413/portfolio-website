@@ -6,7 +6,7 @@ order: 2
 summary: Band-pass filters for hydrophone signals, and a boost converter for an additional motor.
 lead: Hydrophone filter circuits and a boost converter PCB for RoboSub's autonomous submarine.
 context: RoboSub, iRobotics
-period: Aug 2025 – present
+period: 2025 – 2026
 tools: [KiCad, Analog filters, Power electronics]
 work: [Schematic, PCB layout]
 links:
@@ -16,7 +16,7 @@ links:
 import Finding from '../../components/Finding.astro';
 
 <Finding title="Hydrophone filters">
-The submarine listens for four target frequencies through its hydrophones: 25, 30, 35 and 40 kHz. I designed a band-pass filter for each one, on a shared board with my teammates' preamplifier and ADC.
+The submarine was designed to listen for four target frequencies through its hydrophones: 25, 30, 35 and 40 kHz. I designed a band-pass filter for each one, on a shared board with my teammates' preamplifier and ADC.
 
 Each filter is a Sallen-Key high-pass stage, a buffer and a Sallen-Key low-pass stage. I also designed the input filters that follow, where a transformer turns each signal into a differential pair for an LTC2171 ADC.
 </Finding>
