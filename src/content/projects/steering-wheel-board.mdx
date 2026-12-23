@@ -67,36 +67,11 @@ The 24 V input has a resistor, a capacitor and a TVS diode. The resistor is spl
 </Finding>
 
 <Finding title="LTspice simulations">
-The wheel connects to the dash through a quick disconnect and a harness. Early in the 2026–27 design, I set up LTspice tests for hot-plugging, SPI signal integrity, ESD and short circuits. The harness hadn't been measured, so its values are swept.
+Early in the design, when the wheel still took 3.3 V from the dash, I used LTspice to test hot-plugging, SPI signal integrity, ESD and short circuits.
 
-At that point, the wheel used two TXE8124-Q1 I/O expanders over plain SPI and took 3.3 V directly from the dash. The results below apply to that earlier version, not the current board.
-</Finding>
-
-<Finding title="Hot-plug">
-With 10 µF on the wheel and the worst-case harness, the 3.3 V rail peaks at about 6.1 V. The TXE8124-Q1 I/O expanders have a 6.5 V absolute maximum.
-
-A 0.5 Ω series resistor lowers the peak to 4.1 V. A 330 µF capacitor lowers it to 4.7 V, but draws almost 19 A through the connector.
+Plugging in the wheel made the 3.3 V rail peak at about 6.1 V, close to the 6.5 V limit of the chips we planned to use. A 0.5 Ω series resistor brought it down to 4.1 V.
 
 <Bars slot="figure" title="Peak supply voltage at the wheel" max={7} limit={6.5} note="Dashed line: 6.5 V chip limit" rows={[['No fix', 6.14], ['330 µF capacitor', 4.66], ['0.5 Ω resistor', 4.13], ['1 A limiter, 1 µs', 3.94]]} />
-</Finding>
-
-<Finding title="SPI clock termination">
-The clock line needs a series resistor at the dash. If it's too small, the signal undershoots the −0.5 V pin limit. If it's too large, the edge stalls below the 2.31 V logic-high threshold.
-
-I swept the harness impedance from 80 to 150 Ω. Of the resistor values tested, 100 Ω gave the most balanced margin.
-
-<div slot="figure" class="grid gap-x-10 gap-y-8 sm:grid-cols-2">
-  <Bars title="Worst undershoot" negative max={1.35} limit={0.5} note="Must stay left of −0.5 V" rows={[['50 Ω', 1.29], ['90 Ω', 0.45], ['100 Ω', 0.29], ['120 Ω', 0]]} />
-  <Bars title="Lowest first step" max={3.5} limit={2.31} note="Must reach 2.31 V" rows={[['50 Ω', 3.28], ['90 Ω', 2.63], ['100 Ω', 2.5], ['120 Ω', 2.28]]} />
-</div>
-</Finding>
-
-<Finding title="ESD protection">
-For an 8 kV contact discharge on a button line, the model puts 24 A into an unprotected pin. A TVS diode at the connector with a 1 kΩ series resistor reduces that to about 9 mA. This used a generic TVS model, so it needs to be rerun with a real part.
-</Finding>
-
-<Finding title="Short circuit at the wheel">
-With a 1 A current limit on the wheel's supply, the dash rail stays at 3.25 V while the wheel is shorted.
 </Finding>
 
 <Finding title="2025–26 (Icarus)">

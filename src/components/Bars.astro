@@ -1,15 +1,13 @@
 ---
-/** Horizontal bars measured against a limit line. Bars show size; `negative` only affects the printed sign. */
+/** Horizontal bars measured against a limit line. */
 interface Props {
   title: string;
   rows: [label: string, value: number][];
   limit: number;
   note: string;
   max: number;
-  negative?: boolean;
 }
-const { title, rows, limit, note, max, negative = false } = Astro.props;
-const show = (v: number) => (v === 0 ? '0 V' : `${negative ? '−' : ''}${v.toFixed(2)} V`);
+const { title, rows, limit, note, max } = Astro.props;
 ---
 <figure>
   <figcaption class="mb-3 font-bold">{title} <span class="font-normal text-muted">(simulated)</span></figcaption>
@@ -21,7 +19,7 @@ const show = (v: number) => (v === 0 ? '0 V' : `${negative ? '−' : ''}${v.toFi
           <div class="bar" style={`width:${(value / max) * 100}%`}></div>
           <div class="limit" style={`left:${(limit / max) * 100}%`}></div>
         </div>
-        <span class="value">{show(value)}</span>
+        <span class="value">{value.toFixed(2)} V</span>
       </>
     ))}
   </div>
