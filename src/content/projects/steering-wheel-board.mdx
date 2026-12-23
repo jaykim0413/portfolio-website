@@ -19,6 +19,7 @@ import Photo from '../../components/Photo.astro';
 import renderAngled from '../../assets/steering-wheel-board/render-angled.webp';
 import renderButtons from '../../assets/steering-wheel-board/render-buttons.webp';
 import renderElectronics from '../../assets/steering-wheel-board/render-electronics.webp';
+import rippleTwoCeramics from '../../assets/steering-wheel-board/ripple-two-ceramics.webp';
 
 <Finding title="2026–27 Steering Wheel Board">
 I designed the entire board, schematic and layout, in Altium Designer.
@@ -57,7 +58,9 @@ An LTC6820 converts SPI to isoSPI, and an HM2113ZNL transformer isolates the lin
 
 The rules require the dash for driving, but not the wheel. To keep car-critical and non-critical electronics separate, the wheel gets its own 24 V supply from the power distribution board, and an LMR23630 steps it down to 3.3 V.
 
-An electrolytic output capacitor increased power draw and noise on the 3.3 V rail. With two 22 µF ceramic capacitors, I still measured about 300 mV of peak-to-peak ripple on an oscilloscope. Doubling them to four brought it down to about 100 mV.
+An electrolytic output capacitor increased power draw and noise on the 3.3 V rail. With two 22 µF ceramic capacitors, the oscilloscope still read 438 mV peak to peak, mostly from narrow spikes. Doubling them to four brought the reading down to about 100 mV.
+
+<Photo src={rippleTwoCeramics} alt="Oscilloscope screen showing the 3.3 volt rail: a small sawtooth ripple with tall, narrow spikes, reading 438 millivolts peak to peak." caption="The 3.3 V rail with two ceramic capacitors, at 100 mV and 10 µs per division. The small sawtooth is the converter's 400 kHz ripple." ratio="1600 / 942" sizes="(min-width: 64rem) 22rem, 90vw" />
 
 The 24 V input has a resistor, a capacitor and a TVS diode. The resistor is split into two 7.5 Ω parts, because a single one would have dissipated too much power.
 </div>
