@@ -5,10 +5,10 @@ shortName: [Pressure Piano]
 order: 3
 summary: An electronic piano with pressure-based volume control and octave control.
 lead: A pressure-sensitive electronic piano with analog tone generation and pressure-based volume control.
-context: ECE 145 final project
+context: ECE 145 final project, built as a team
 period: Aug – Dec 2025
-tools: [Op-amps, Force sensors, AD605 amplifier, Digital logic, Oscilloscope]
-work: [Circuit design, Build, Tuning, Debugging]
+tools: [Op-amps, Force sensors, AD605 amplifier, Oscilloscope]
+work: [Op-amp circuits, Tuning, Build, Debugging]
 ---
 import Finding from '../../components/Finding.astro';
 import Photo from '../../components/Photo.astro';
@@ -33,6 +33,10 @@ A semester-long hardware design project: a pressure-sensitive electronic piano t
 - **Audio output.** An AD605 voltage-controlled amplifier sets output gain from the average pressure across the pressed keys, so harder presses play louder.
 
 <Photo slot="figure" src={toneBoard} alt="A breadboard with two columns of op-amp chips, bundles of resistors and blue trim potentiometers." caption="A tone-generator board, with op-amp oscillators and the resistor networks that set each note." ratio="1 / 1" focus="50% 70%" sizes="(min-width: 64rem) 40rem, 90vw" />
+</Finding>
+
+<Finding title="My role">
+This was a team project. I was in charge of making and tuning the op-amp circuits, and I worked on much of the rest of the system. The finite state machine was my teammates' work.
 </Finding>
 
 <Finding title="Building and testing">
