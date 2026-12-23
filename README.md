@@ -33,3 +33,7 @@ Apple devices use their built-in Avenir Next. Avenir needs a paid licence to emb
 ## Deploying
 
 The site is live at [www.jaywkim.dev](https://www.jaywkim.dev). Vercel deploys every push to `main` and needs no adapter or environment variables. If the domain changes, update `site` in `astro.config.mjs`.
+
+## Dependencies
+
+`package.json` has an `overrides` entry that gives `svgo`, the SVG optimizer Astro uses, patched versions of `css-select` and `css-what`. Remove it once `svgo` depends on `css-select` 7 and `css-what` 8.1 or newer itself. Don't run `npm audit fix --force`: it can downgrade Astro.
