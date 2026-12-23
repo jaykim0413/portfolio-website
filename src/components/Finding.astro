@@ -1,5 +1,5 @@
 ---
-/** One project page section: the finding as a heading, with an optional chart or key figure beside it. */
+/** One project page section: a heading and text, with an optional chart, photo or video beside it. */
 interface Props { title: string }
 const { title } = Astro.props;
 const hasFigure = Astro.slots.has('figure');
@@ -11,7 +11,7 @@ const hasFigure = Astro.slots.has('figure');
         <h2 class="mb-3 text-[1.65rem]">{title}</h2>
         <div class="prose"><slot /></div>
       </div>
-      <div class="lg:self-center"><slot name="figure" /></div>
+      <div><slot name="figure" /></div>
     </>
   ) : (
     <>

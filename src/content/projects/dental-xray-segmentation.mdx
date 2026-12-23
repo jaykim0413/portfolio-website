@@ -3,8 +3,8 @@ title: Dental X‑ray segmentation
 kind: paper
 shortName: [X‑ray, segmentation]
 order: 1
-summary: A deep learning model for implant planning, published at an ECCV 2024 workshop.
-lead: A deep learning model that outlines two structures surgeons need to avoid when placing dental implants. I'm the first author of the paper.
+summary: A deep-learning approach for segmenting the maxillary sinus and mandibular canal in panoramic dental X-rays.
+lead: A deep-learning approach (U-Net + CBAM) for segmenting the maxillary sinus and mandibular canal in panoramic dental X-rays.
 context: BioImage Computing Workshop, ECCV 2024
 period: Sep 2023 – Oct 2024
 tools: [PyTorch, U-Net, CBAM, NumPy]
@@ -15,16 +15,18 @@ links:
 ---
 import Finding from '../../components/Finding.astro';
 
-<Finding title="Two structures that are hard to see">
-Panoramic X-rays are a common first look before implant surgery. The maxillary sinus and the mandibular canal matter most for planning, and both are hard to outline reliably. We built a labeled dataset for the two.
+<Finding title="Overview">
+Panoramic dental X-rays are the standard first look before procedures like implant placement, but two of the structures that matter most for surgical planning, the maxillary sinus and the mandibular canal, are hard to delineate reliably. This work builds a deep-learning segmentation model that identifies both well enough to generalize across different clinical sources.
 </Finding>
 
-<Finding title="Attention cut the false positives">
-We added a Convolutional Block Attention Module (CBAM) to a U-Net, which helps the network focus on the relevant anatomy.
+<Finding title="Approach">
+- **Dataset.** We constructed a labeled panoramic dental X-ray dataset for the two target structures.
+- **Model.** A U-Net backbone with a Convolutional Block Attention Module (CBAM). The attention mechanism suppressed false positives by focusing the network on the relevant anatomy, improving precision.
+- **Generalization.** We ran external validation on an open dataset, then introduced a modified CutMix augmentation tailored to this task. By leveraging shape bias, it reduced false negatives and raised sensitivity. The augmentation and regularization strategy expanded the effective training data roughly 1200×.
 </Finding>
 
-<Finding title="It held up on another dataset">
-We tested on a separate open dataset, then adapted the CutMix augmentation to this task, which reduced false negatives. The model had the best test performance of those we compared on our dataset, and it generalized well to the external one.
+<Finding title="Results">
+The model reached the best test performance on our constructed dataset while also holding up under external validation.
 </Finding>
 
 <Finding title="Citation">

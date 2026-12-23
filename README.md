@@ -16,12 +16,13 @@ Needs Node 22.
 ## Where things live
 
 - `src/content/projects/`: one `.mdx` file per project or paper. Fields are defined in `src/content.config.ts`.
+- `src/assets/`: project photos, resized automatically at build. Show them with `Photo`. Videos go in `public/media/` and use `Video`.
 - `src/data/site.ts`: name, email, links and navigation.
 - `src/pages/resume.astro`: résumé content. It has print styles, so printing the page gives a PDF.
 - `public/link-preview.png`: the 1200 × 630 image shown when the site is shared. It's a picture of the home page board, so replace it if the projects on the board change.
 - `src/styles/global.css`: colours, type and shared styles.
 
-Project pages are built from `Finding` sections: a heading that states the result, the text, and an optional chart (`Bars`) or key figure (`KeyFigure`) beside it.
+Project pages are built from `Finding` sections: a heading, the text, and an optional chart (`Bars`), photo (`Photo`) or video (`Video`) beside it.
 
 Set `kind: project` to draw an entry as a chip, or `kind: paper` to draw it as a book. The home page board has room for three chips and a stack of four books. Anything beyond that still appears in the lists.
 
