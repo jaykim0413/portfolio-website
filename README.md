@@ -18,6 +18,7 @@ Needs Node 22.
 - `src/content/projects/`: one `.mdx` file per project or paper. Fields are defined in `src/content.config.ts`.
 - `src/data/site.ts`: name, email, links and navigation.
 - `src/pages/resume.astro`: résumé content. It has print styles, so printing the page gives a PDF.
+- `public/link-preview.png`: the 1200 × 630 image shown when the site is shared. It's a picture of the home page board, so replace it if the projects on the board change.
 - `src/styles/global.css`: colours, type and shared styles.
 
 Project pages are built from `Finding` sections: a heading that states the result, the text, and an optional chart (`Bars`) or key figure (`KeyFigure`) beside it.
