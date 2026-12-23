@@ -24,7 +24,7 @@ Needs Node 22.
 
 Project pages are built from `Finding` sections: a heading, the text, and an optional chart (`Bars`), photo (`Photo`) or video (`Video`) beside it.
 
-Set `kind: project` to draw an entry as a chip, or `kind: paper` to draw it as a book. The home page board has room for three chips and a stack of four books. Anything beyond that still appears in the lists.
+Set `kind: project` to draw an entry as a chip, or `kind: paper` to draw it as a book. The home page board has room for four chips and one book, so a second paper needs a new layout. Anything beyond that still appears in the lists.
 
 ## Fonts
 

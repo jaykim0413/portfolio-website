@@ -1,0 +1,40 @@
+---
+title: Spacecraft attitude controller
+kind: project
+shortName: [Spacecraft, controller]
+order: 4
+summary: A controller that turns a simulated spacecraft quickly without pointing its sensor at the Sun or the Moon.
+lead: A controller that turns a simulated spacecraft to a series of targets as fast as its wheels allow, without ever pointing its sensor at the Sun or the Moon.
+context: ECE 470 final project
+period: Nov – Dec 2026
+tools: [Python, NumPy, Dynamics, LaTeX]
+work: [Motion planning, Control design, Failure analysis]
+---
+import Finding from '../../components/Finding.astro';
+import SlewMap from '../../components/SlewMap.astro';
+
+<Finding title="Overview">
+A spacecraft has to turn to three target attitudes in order. Its sensor can never point near the Sun or the Moon, and its reaction wheels are weak: from full speed, it needs about 35 seconds and 50° of rotation to stop. If it only reacts once it's close to a forbidden zone, it's too late to brake.
+
+So the controller plans a safe path first, then follows it as fast as the limits allow.
+
+<SlewMap slot="figure" />
+</Finding>
+
+<Finding title="How it works">
+- **Planning.** The controller compares the shortest turn with thousands of alternatives, and picks the fastest route that stays at least 3° clear of every forbidden zone.
+- **Smoothing.** It rounds the corners of the route, so the spacecraft doesn't stop at each waypoint.
+- **Timing.** Time-optimal path parameterization (TOPP) finds the fastest speed profile within the torque and speed limits.
+- **Tracking.** Computed-torque control follows the plan, updating ten times a second.
+- **Torque-loss monitor.** If the wheels deliver less torque than expected, the spacecraft brakes and plans again with the lower limit.
+</Finding>
+
+<Finding title="Results">
+It completed all 30 public missions and averaged 1.78 times the speed of the course's reference controller. The starter controller completed 10.
+
+It also completed all 30 with the wheels cut to 5% of their normal torque, without being told about the loss.
+</Finding>
+
+<Finding title="What makes it fail">
+I turned the torque-loss monitor off to find the weak point. With 30% less torque, the spacecraft braked too late, overshot its target and turned into the Sun's forbidden zone. The plan always brakes as late as it can, so it's only safe if the torque limits it assumes are right.
+</Finding>
