@@ -29,6 +29,13 @@ const slots: Slot[] = [
     }),
   },
   {
+    x: 50, y: 232, w: 156, h: 96, sides: true,
+    traces: four.map((i) => {
+      const y = 246 + i * 22, lane = 274 - i * 10;
+      return `M214 ${y}H${lane - 8}L${lane} ${y + 8}V${H}`;
+    }),
+  },
+  {
     x: 326, y: 36, w: 186, h: 84,
     traces: four.map((i) => {
       const x = 490 - i * 20, y = 144 + i * 12, lane = 552 - i * 10;
@@ -40,13 +47,6 @@ const slots: Slot[] = [
     traces: four.map((i) => {
       const x = 370 + i * 20;
       return `M${x} 310V340L${x - 24} 364V${H}`;
-    }),
-  },
-  {
-    x: 50, y: 232, w: 156, h: 96, sides: true,
-    traces: four.map((i) => {
-      const y = 246 + i * 22, lane = 274 - i * 10;
-      return `M214 ${y}H${lane - 8}L${lane} ${y + 8}V${H}`;
     }),
   },
 ];
