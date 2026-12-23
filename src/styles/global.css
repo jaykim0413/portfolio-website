@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/nunito-sans';
+@import '@fontsource-variable/nunito-sans/wght-italic.css';
 
 /* Colours come from a finished circuit board: solder mask, gold pads, silkscreen. */
 @theme {

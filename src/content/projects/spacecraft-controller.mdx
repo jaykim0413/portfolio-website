@@ -11,24 +11,42 @@ tools: [Python, NumPy, Dynamics, LaTeX]
 work: [Motion planning, Control design, Failure analysis]
 ---
 import Finding from '../../components/Finding.astro';
+import MissionHistory from '../../components/MissionHistory.astro';
 import SlewMap from '../../components/SlewMap.astro';
+import detour08 from '../../data/slews/detour-08.json';
+import demanding05 from '../../data/slews/demanding-05.json';
+import demanding05History from '../../data/slews/demanding-05-history.json';
+import demanding09 from '../../data/slews/demanding-09.json';
 
 <Finding title="Overview">
 A spacecraft has to turn to three target attitudes in order. Its sensor can never point near the Sun or the Moon, and its reaction wheels are weak: from full speed, it needs about 35 seconds and 50° of rotation to stop. If it only reacts once it's close to a forbidden zone, it's too late to brake.
 
 So the controller plans a safe path first, then follows it as fast as the limits allow.
 
-<SlewMap slot="figure" />
+<SlewMap slot="figure" slews={detour08} alt="Map of where the sensor points during one turn. The starter controller heads straight for the target and enters the forbidden zone around the Sun. My controller curves around the zone and reaches the target." caption="Where the sensor points during one simulated turn. The spacecraft has to go around the Sun to reach the target." />
 </Finding>
 
 <Finding title="How it works">
-- **Planning.** The controller compares the shortest turn with thousands of alternatives, and picks the fastest route that stays at least 3° clear of every forbidden zone.
+- **Planning.** The controller compares the shortest turn with thousands of alternatives, and picks the fastest route that stays at least 3° clear of every forbidden zone. As a backup for when no single detour works, it can build a graph of 250 safe attitudes and find the fastest route through them with Dijkstra's algorithm.
 - **Smoothing.** It rounds the corners of the route, so the spacecraft doesn't stop at each waypoint.
 - **Timing.** Time-optimal path parameterization (TOPP) finds the fastest speed profile within the torque and speed limits.
 - **Tracking.** Computed-torque control follows the plan, updating ten times a second.
 - **Torque-loss monitor.** If the wheels deliver less torque than expected, the spacecraft brakes and plans again with the lower limit.
 
-Claude Code was used to help implement speed improvement routines and test the final controller.
+*Claude Code was used to help implement speed improvement routines and test the final controller.*
+</Finding>
+
+<Finding title="Demanding missions">
+The hardest missions add a second forbidden zone around the Moon. The wheels are weaker and don't all have the same torque, and the spacecraft is harder to turn about some axes than others.
+
+The starter controller failed all ten. This controller completed them all, at 1.98 times the reference speed on average.
+
+<MissionHistory slot="figure" history={demanding05History} caption="Mission demanding_05. The dashed lines are the 3° margin the plan keeps and the speed limit. The spacecraft passes the forbidden zones as closely as the plan allows, and stays just under the speed limit." />
+
+<div slot="below" class="grid gap-x-14 gap-y-10 lg:grid-cols-2">
+  <SlewMap slews={demanding05} alt="Map of a mission with forbidden zones around the Sun and the Moon. My controller reaches all three targets while passing between and around the zones. The starter controller enters the Moon's zone." caption="Mission demanding_05: three targets, reached in order, between the Sun and the Moon." />
+  <SlewMap slews={demanding09} alt="Map of a second mission with forbidden zones around the Sun and the Moon. My controller passes close to the Sun's zone twice and reaches all three targets. The starter controller enters the Sun's zone." caption="Mission demanding_09: the route skirts the Sun's zone twice." />
+</div>
 </Finding>
 
 <Finding title="Results">
