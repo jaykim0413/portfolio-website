@@ -18,12 +18,17 @@ import earlyBuild from '../../assets/pressure-piano/early-build.jpg';
 import oscilloscope from '../../assets/pressure-piano/oscilloscope.jpg';
 import testCircuit from '../../assets/pressure-piano/test-circuit.jpg';
 import testCircuitPressed from '../../assets/pressure-piano/test-circuit-pressed.jpg';
+import team from '../../assets/pressure-piano/team.jpg';
 import toneBoard from '../../assets/pressure-piano/tone-board.jpg';
+import twinklePoster from '../../assets/pressure-piano/twinkle-poster.jpg';
 
 <Finding title="Overview">
 A semester-long hardware design project: a pressure-sensitive electronic piano that generates dynamically controlled audio through analog and digital circuitry. Rather than simple on/off keys, it reads how hard each key is pressed and shapes the sound in real time.
 
-<Video slot="figure" src="/media/pressure-piano-demo.mp4" poster={demoPoster} label="Pressure Piano walkthrough" caption="A short walkthrough of the completed build, with sound." />
+<div slot="figure" class="grid gap-x-6 gap-y-8 sm:grid-cols-2">
+  <Video src="/media/pressure-piano-twinkle.mp4" poster={twinklePoster} label="Playing Twinkle Twinkle Little Star on the Pressure Piano" caption="Playing Twinkle Twinkle Little Star. Best with the sound on." />
+  <Video src="/media/pressure-piano-demo.mp4" poster={demoPoster} label="Pressure Piano walkthrough" caption="A short walkthrough of the completed build, with sound." />
+</div>
 </Finding>
 
 <Finding title="How it works">
@@ -37,6 +42,8 @@ A semester-long hardware design project: a pressure-sensitive electronic piano t
 
 <Finding title="My role">
 This was a team project. I was in charge of making and tuning the op-amp circuits, and I worked on much of the rest of the system. The finite state machine was my teammates' work.
+
+<Photo slot="figure" src={team} alt="Three students at a lab bench with the piano's breadboards, oscilloscopes and power supplies." caption="Our team in the lab, with the piano on the bench." ratio="4 / 3" sizes="(min-width: 64rem) 40rem, 90vw" />
 </Finding>
 
 <Finding title="Building and testing">
