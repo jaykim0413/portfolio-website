@@ -1,11 +1,13 @@
 ---
-/** Home page board: each featured project is a chip whose traces run to the edge connector. */
+/** Home page board: projects are chips wired to the edge connector, papers are books stacked under them. */
 import type { CollectionEntry } from 'astro:content';
+import { clothFor } from '../data/cloth';
 
 interface Props {
   projects: CollectionEntry<'projects'>[];
+  papers: CollectionEntry<'projects'>[];
 }
-const { projects } = Astro.props;
+const { projects, papers } = Astro.props;
 
 const H = 440;
 const four = [0, 1, 2, 3];
@@ -40,21 +42,18 @@ const slots: Slot[] = [
       return `M${x} 310V340L${x - 24} 364V${H}`;
     }),
   },
-  {
-    x: 50, y: 262, w: 156, h: 84,
-    traces: four.map((i) => {
-      const x = 90 + i * 20;
-      return `M${x} 354V374L${x + 24} 398V${H}`;
-    }),
-  },
 ];
+
+/** Books lie flat with the spine facing out. The first paper is on top of the pile. */
+const book = { x: 24, w: 192, h: 50, dx: 20, dy: 16 };
+const books = papers.slice(0, 4).map((paper, i, pile) => ({ paper, y: H - (pile.length - i) * book.h })).reverse();
 
 const chips = projects.slice(0, slots.length).map((project, i) => ({ project, ...slots[i] }));
 ---
-<svg viewBox="0 0 570 440" class="board block w-full" role="group" aria-label="Featured projects, drawn as chips on a circuit board">
+<svg viewBox="0 0 570 440" class="board block w-full" role="group" aria-label="Projects drawn as chips on a circuit board, with papers as books stacked under them">
   {chips.map(({ project, x, y, w, h, sides, traces }) => {
     const pinsX = row(x + 16, Math.floor((w - 24) / 20) + 1, 20).filter((px) => px < x + w - 8);
-    const lines = project.data.chipLabel;
+    const lines = project.data.shortName;
     const base = y + h / 2 - (lines.length - 1) * 9;
     return (
       <a href={`/projects/${project.id}`} aria-label={project.data.title}>
@@ -82,6 +81,25 @@ const chips = projects.slice(0, slots.length).map((project, i) => ({ project, ..
       </a>
     );
   })}
+  {books.map(({ paper, y }, i) => {
+    const { w, h, dx, dy } = book;
+    const x = book.x + [0, 7, -5, 4][i];
+    const r = x + w;
+    return (
+      <a class="book" style={`--cloth:${clothFor(paper.data.order)}`} href={`/projects/${paper.id}`} aria-label={`Paper: ${paper.data.title}`}>
+        <rect class="hit" x={x - 10} y={y - dy} width={w + dx + 10} height={h + dy} />
+        <g class="volume">
+          <path class="cover" d={`M${x} ${y}l${dx} ${-dy}H${r + dx}L${r} ${y}Z`} />
+          <path class="pages" d={`M${r} ${y + 5}l${dx - 3} ${-dy + 2}V${y + h - dy - 4}L${r} ${y + h - 5}Z`} />
+          <path class="leaves" d={[16, 25, 34].map((o) => `M${r} ${y + o}l${dx - 3} ${-dy + 2}`).join('')} />
+          <path class="cover" d={`M${r} ${y + h}l${dx} ${-dy}v-5L${r} ${y + h - 5}Z`} />
+          <rect class="spine" x={x} y={y} width={w} height={h} rx="3" />
+          <path class="band" d={`M${x + 7} ${y}v${h}M${x + 13} ${y}v${h}M${r - 13} ${y}v${h}M${r - 7} ${y}v${h}`} />
+          <text class="label" x={x + w / 2} y={y + h / 2 + 6} text-anchor="middle">{paper.data.shortName.join(' ')}</text>
+        </g>
+      </a>
+    );
+  })}
 </svg>
 
 <style>
@@ -93,5 +111,13 @@ const chips = projects.slice(0, slots.length).map((project, i) => ({ project, ..
   .ref { fill: var(--color-silk); font-size: 15px; }
   a:hover .trace, a:focus-visible .trace { stroke: var(--color-pad); }
   a:hover .label, a:focus-visible .label { text-decoration: underline; text-underline-offset: 3px; }
-  @media (prefers-reduced-motion: reduce) { .trace { transition: none; } }
+  .hit { fill: transparent; }
+  .spine { fill: var(--cloth); }
+  .cover { fill: color-mix(in oklab, var(--cloth), white 16%); }
+  .pages { fill: #efe9da; }
+  .leaves { fill: none; stroke: #b9ae95; }
+  .band { fill: none; stroke: var(--color-pad); stroke-width: 2; }
+  .volume { transition: transform 160ms ease-out; }
+  .book:hover .volume, .book:focus-visible .volume { transform: translateX(-10px); }
+  @media (prefers-reduced-motion: reduce) { .trace, .volume { transition: none; } }
 </style>

@@ -1,0 +1,49 @@
+---
+import { clothFor } from '../data/cloth';
+
+/** A paper drawn as an open book: tools on the left page, my work on the right. */
+interface Props {
+  order: number;
+  tools: string[];
+  work: string[];
+}
+const { order, tools, work } = Astro.props;
+const lines = Math.max(tools.length, work.length);
+const top = 34;
+const bottom = top + 78 + lines * 34;
+const pages = [
+  { heading: 'Tools', items: tools, x: 58 },
+  { heading: 'My work', items: work, x: 302 },
+];
+const leaf = (side: number, inset: number, drop: number) => {
+  const outer = 270 + side * (238 - inset);
+  return `M270 ${top + 14}C${270 + side * 60} ${top - 8} ${270 + side * 150} ${top - 8} ${outer} ${top + 4}V${bottom + drop}C${270 + side * 150} ${bottom - 12 + drop} ${270 + side * 60} ${bottom - 12 + drop} 270 ${bottom + 10 + drop}Z`;
+};
+---
+<svg class="open-book" style={`--cloth:${clothFor(order)}`} viewBox={`0 0 540 ${bottom + 34}`} role="img" aria-label={`Tools: ${tools.join(', ')}. My work: ${work.join(', ')}.`}>
+  <path class="cover" d={`M20 ${top + 8}h500v${bottom - top + 12}H20z`} />
+  {[-1, 1].map((side) => (
+    <>
+      <path class="under" d={leaf(side, 0, 8)} />
+      <path class="page" d={leaf(side, 5, 0)} />
+    </>
+  ))}
+  <path class="gutter" d={`M270 ${top + 14}V${bottom + 10}`} />
+  {pages.map(({ heading, items, x }) => (
+    <>
+      <text class="heading" x={x} y={top + 44}>{heading}</text>
+      {items.map((item, i) => <text x={x} y={top + 80 + i * 34}>{item}</text>)}
+    </>
+  ))}
+</svg>
+
+<style>
+  .open-book { width: 100%; max-width: 35rem; }
+  text { fill: var(--color-ink); font-size: 18px; }
+  .heading { fill: var(--cloth); font-weight: 700; }
+  .cover { fill: var(--cloth); }
+  .page { fill: #f8f4ea; }
+  .under { fill: #ddd4bf; }
+  .gutter { stroke: #cbbfa5; stroke-width: 2; }
+  @media (max-width: 30rem) { text { font-size: 20px; } }
+</style>

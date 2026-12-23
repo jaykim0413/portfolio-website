@@ -15,14 +15,14 @@ Needs Node 22.
 
 ## Where things live
 
-- `src/content/projects/`: one `.mdx` file per project. Fields are defined in `src/content.config.ts`.
+- `src/content/projects/`: one `.mdx` file per project or paper. Fields are defined in `src/content.config.ts`.
 - `src/data/site.ts`: name, email, links and navigation.
 - `src/pages/resume.astro`: résumé content. It has print styles, so printing the page gives a PDF.
 - `src/styles/global.css`: colours, type and shared styles.
 
 Project pages are built from `Finding` sections: a heading that states the result, the text, and an optional chart (`Bars`) or key figure (`KeyFigure`) beside it.
 
-The home page board has room for four projects. A fifth will still appear in the project list.
+Set `kind: project` to draw an entry as a chip, or `kind: paper` to draw it as a book. The home page board has room for three chips and a stack of four books. Anything beyond that still appears in the lists.
 
 ## Fonts
 

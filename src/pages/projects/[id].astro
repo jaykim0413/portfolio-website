@@ -1,14 +1,15 @@
 ---
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import OpenBook from '../../components/OpenBook.astro';
 import Pinout from '../../components/Pinout.astro';
-import { getProjects } from '../../data/projects';
+import { getEntries } from '../../data/projects';
 
 export async function getStaticPaths() {
-  const projects = await getProjects();
-  return projects.map((project, i) => ({
+  const { all } = await getEntries();
+  return all.map((project, i) => ({
     params: { id: project.id },
-    props: { project, next: projects[(i + 1) % projects.length] },
+    props: { project, next: all[(i + 1) % all.length] },
   }));
 }
 const { project, next } = Astro.props;
@@ -31,12 +32,14 @@ const { Content } = await render(project);
             </ul>
           )}
         </div>
-        <Pinout label={data.chipLabel} tools={data.tools} work={data.work} />
+        {data.kind === 'paper'
+          ? <OpenBook order={data.order} tools={data.tools} work={data.work} />
+          : <Pinout label={data.shortName} tools={data.tools} work={data.work} />}
       </div>
     </header>
     <div class="wrap">
       <Content />
-      <p class="pt-8">Next project: <a class="link" href={`/projects/${next.id}`}>{next.data.title}</a></p>
+      <p class="pt-8">Next: <a class="link" href={`/projects/${next.id}`}>{next.data.title}</a></p>
     </div>
   </article>
 </Base>

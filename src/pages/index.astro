@@ -2,9 +2,9 @@
 import Base from '../layouts/Base.astro';
 import Board from '../components/Board.astro';
 import ProjectList from '../components/ProjectList.astro';
-import { getProjects } from '../data/projects';
+import { getEntries } from '../data/projects';
 import { site } from '../data/site';
-const projects = await getProjects();
+const { projects, papers } = await getEntries();
 ---
 <Base>
   <section class="on-mask bg-mask text-silk">
@@ -21,13 +21,15 @@ const projects = await getProjects();
           ))}
         </ul>
       </div>
-      <div class="hidden pt-10 lg:block"><Board projects={projects} /></div>
+      <div class="hidden pt-10 lg:block"><Board projects={projects} papers={papers} /></div>
     </div>
     <div class="fingers" aria-hidden="true"></div>
   </section>
 
   <section class="wrap pt-20">
     <h2 class="mb-6 text-3xl">Projects</h2>
-    <ProjectList projects={projects} heading="h3" />
+    <ProjectList entries={projects} heading="h3" />
+    <h2 class="mt-16 mb-6 text-3xl">Research</h2>
+    <ProjectList entries={papers} heading="h3" />
   </section>
 </Base>

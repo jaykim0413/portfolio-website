@@ -1,12 +1,15 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ProjectList from '../../components/ProjectList.astro';
-import { getProjects } from '../../data/projects';
-const projects = await getProjects();
+import { getEntries } from '../../data/projects';
+const { projects, papers } = await getEntries();
 ---
-<Base title="Projects" description="Circuit board, embedded and machine learning projects by Jay Won Kim.">
+<Base title="Projects and research" description="Circuit board, embedded and machine learning projects by Jay Won Kim.">
   <div class="wrap pt-16">
-    <h1 class="mb-8 text-4xl">Projects</h1>
-    <ProjectList projects={projects} />
+    <h1 class="mb-10 text-4xl">Projects and research</h1>
+    <h2 class="mb-6 text-2xl">Projects</h2>
+    <ProjectList entries={projects} heading="h3" />
+    <h2 class="mt-16 mb-6 text-2xl">Research</h2>
+    <ProjectList entries={papers} heading="h3" />
   </div>
 </Base>

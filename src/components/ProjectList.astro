@@ -1,15 +1,20 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { clothFor } from '../data/cloth';
 interface Props {
-  projects: CollectionEntry<'projects'>[];
+  entries: CollectionEntry<'projects'>[];
   heading?: 'h2' | 'h3';
 }
-const { projects, heading: Heading = 'h2' } = Astro.props;
+const { entries, heading: Heading = 'h2' } = Astro.props;
 ---
 <ol class="border-t border-rule">
-  {projects.map(({ id, data }) => (
+  {entries.map(({ id, data }) => (
     <li class="grid gap-x-8 gap-y-2 border-b border-rule py-7 md:grid-cols-[3rem_1fr_13rem]">
-      <span class="text-muted" aria-hidden="true">U{data.order}</span>
+      <span class="text-muted" aria-hidden="true">
+        {data.kind === 'project' ? `U${data.order}` : (
+          <svg viewBox="0 0 28 20" class="mt-1 w-8" style={`--cloth:${clothFor(data.order)}`}><path d="M1 7l6-5h20l-6 5z" fill="color-mix(in oklab, var(--cloth), white 16%)" /><path d="M21 8l6-5v9l-6 5z" fill="#ddd4bf" /><rect y="7" width="21" height="12" rx="1.500" fill="var(--cloth)" /><path d="M4 7v12M17 7v12" stroke="var(--color-pad)" stroke-width="1.500" /></svg>
+        )}
+      </span>
       <div>
         <Heading class="text-xl"><a class="hover:underline hover:underline-offset-4" href={`/projects/${id}`}>{data.title}</a></Heading>
         <p class="mt-2 max-w-[38rem] leading-relaxed text-muted">{data.summary}</p>
