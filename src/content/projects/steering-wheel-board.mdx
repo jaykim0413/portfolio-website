@@ -4,7 +4,7 @@ kind: project
 shortName: [Steering, wheel board]
 order: 1
 summary: Schematic, PCB layout and firmware for the steering wheel and dashboard boards.
-lead: Schematic, PCB layout and firmware for the steering wheel and dashboard boards, with simulations for the 2026–27 revision.
+lead: Schematic, PCB layout and firmware for the steering wheel and dashboard boards, including the current 2026–27 design.
 context: Illini Electric Motorsports
 period: Aug 2025 – present
 tools: [Altium Designer, STM32, Embedded C, CAN, LTspice]
@@ -30,7 +30,7 @@ import renderElectronics from '../../assets/steering-wheel-board/render-electron
 <Finding title="2026–27 board">
 I designed the entire board, schematic and layout, in Altium Designer. Ritvik Gupta is the project lead.
 
-The board follows the shape of the steering wheel, with eight buttons on one side and most of the electronics along the bottom edge of the other. These are 3D renders.
+The board follows the shape of the steering wheel, with eight buttons on one side and most of the electronics along the bottom edge of the other. It takes a 24 V rail from the power distribution board by way of the dash, and an onboard buck converter steps that down to 3.3 V. These are 3D renders.
 
 <div slot="figure" class="grid gap-x-6 gap-y-8 sm:grid-cols-2">
   <div class="sm:col-span-2">
@@ -41,8 +41,10 @@ The board follows the shape of the steering wheel, with eight buttons on one sid
 </div>
 </Finding>
 
-<Finding title="Simulations for the 2026–27 board">
-The new wheel connects to the dash through a quick disconnect and a harness. I set up LTspice tests for hot-plugging, SPI signal integrity, ESD and short circuits. The harness hasn't been measured yet, so its values are swept.
+<Finding title="LTspice simulations">
+The wheel connects to the dash through a quick disconnect and a harness. Early in the 2026–27 design, I set up LTspice tests for hot-plugging, SPI signal integrity, ESD and short circuits. The harness hadn't been measured, so its values are swept.
+
+At that point, the wheel took 3.3 V directly from the dash. The current board makes its own 3.3 V from 24 V, so the hot-plug and short-circuit results below apply to the earlier version.
 </Finding>
 
 <Finding title="Hot-plug">
