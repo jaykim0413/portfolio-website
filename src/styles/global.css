@@ -73,4 +73,7 @@
   @page { margin: 1.2cm 1.4cm; }
   html { font-size: 9.5pt; background: #fff; }
   .no-print { display: none !important; }
+  h2, h3 { break-after: avoid; }
+  h2 + * { break-before: avoid; }
+  ul, dl { break-inside: avoid; }
 }
