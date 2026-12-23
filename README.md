@@ -30,4 +30,4 @@ Apple devices use their built-in Avenir Next. Avenir needs a paid licence to emb
 
 ## Deploying
 
-Import the repository in Vercel and keep the detected Astro settings. No adapter or environment variables are needed.
+The site is live at [www.jaywkim.dev](https://www.jaywkim.dev). Vercel deploys every push to `main` and needs no adapter or environment variables. If the domain changes, update `site` in `astro.config.mjs`.
