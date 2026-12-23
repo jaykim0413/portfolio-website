@@ -1,5 +1,6 @@
 ---
-/** One project page section: a heading and text, with an optional chart, photo or video beside it. */
+/** One project page section: a heading and text, with an optional chart, photo or video beside it.
+    The `below` slot spans the full width under both. */
 interface Props { title: string }
 const { title } = Astro.props;
 const hasFigure = Astro.slots.has('figure');
@@ -19,4 +20,5 @@ const hasFigure = Astro.slots.has('figure');
       <div class="prose"><slot /></div>
     </>
   )}
+  {Astro.slots.has('below') && <div class="mt-4 lg:col-span-2"><slot name="below" /></div>}
 </section>
