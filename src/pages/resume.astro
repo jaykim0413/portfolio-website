@@ -50,7 +50,7 @@ const h2 = 'border-t-2 border-ink pt-3 text-lg';
     <header class="mb-10 print:mb-3">
       <h1 class="text-4xl"><span class="print:hidden">Résumé</span><span class="hidden print:inline">{site.name}</span></h1>
       <p class="mt-3 hidden text-sm print:block">
-        {[site.email, ...site.links.slice(0, 2).map((l) => l.url.replace(/^https:\/\/(www\.)?/, ''))].filter(Boolean).join('  |  ')}
+        {[site.email, ...site.links.slice(0, 2).map((l) => l.url.replace(/^https:\/\/(www\.)?/, ''))].join('  |  ')}
       </p>
       <p class="no-print mt-3 text-muted">Print this page to get a clean paper or PDF copy.</p>
     </header>
