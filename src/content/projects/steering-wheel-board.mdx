@@ -4,7 +4,7 @@ kind: project
 shortName: [Steering, wheel board]
 order: 1
 summary: Schematic, PCB layout and firmware for the steering wheel and dashboard boards.
-lead: Schematic, PCB layout and firmware for the steering wheel and dashboard boards, including the current 2026–27 design.
+lead: Schematic, PCB layout and firmware for the steering wheel and dashboard boards, including the current 2026⁠–⁠27 design.
 context: Illini Electric Motorsports
 period: Aug 2025 – present
 tools: [Altium Designer, STM32, Embedded C, CAN, LTspice]
@@ -19,13 +19,6 @@ import Photo from '../../components/Photo.astro';
 import renderAngled from '../../assets/steering-wheel-board/render-angled.webp';
 import renderButtons from '../../assets/steering-wheel-board/render-buttons.webp';
 import renderElectronics from '../../assets/steering-wheel-board/render-electronics.webp';
-
-<Finding title="Steering wheel and dashboard boards">
-- Designed the schematic and PCB layout for the steering wheel and dashboard boards.
-- Manufactured the steering wheel PCB and validated power delivery (rail stability, ripple, load response) on the bench.
-- Verified quadrature-encoder PWM signals (duty cycle, phase offset, signal integrity).
-- Wrote steering wheel firmware in embedded C on STM32, establishing CAN communication and encoder processing.
-</Finding>
 
 <Finding title="2026–27 board">
 I designed the entire board, schematic and layout, in Altium Designer.
@@ -72,4 +65,10 @@ For an 8 kV contact discharge on a button line, the model puts 24 A into an unpr
 
 <Finding title="Short circuit at the wheel">
 With a 1 A current limit on the wheel's supply, the dash rail stays at 3.25 V while the wheel is shorted.
+</Finding>
+
+<Finding title="2025–26 (Icarus)">
+- Manufactured the steering wheel PCB and validated power delivery (rail stability, ripple, load response) on the bench.
+- Verified quadrature-encoder PWM signals (duty cycle, phase offset, signal integrity).
+- Wrote steering wheel firmware in embedded C on STM32, establishing CAN communication and encoder processing.
 </Finding>
