@@ -3,8 +3,8 @@ title: RoboSub filter and power boards
 kind: project
 shortName: [RoboSub boards]
 order: 2
-summary: Band-pass filter boards for hydrophone signals, and a boost converter for an additional motor.
-lead: Two PCBs for RoboSub's autonomous submarine, a hydrophone filter board and a boost converter.
+summary: Band-pass filters for hydrophone signals, and a boost converter for an additional motor.
+lead: Hydrophone filter circuits and a boost converter PCB for RoboSub's autonomous submarine.
 context: RoboSub, iRobotics
 period: Aug 2025 – present
 tools: [KiCad, Analog filters, Power electronics]
@@ -15,10 +15,12 @@ links:
 ---
 import Finding from '../../components/Finding.astro';
 
-<Finding title="Hydrophone filter board">
-Designed 2-layer band-pass filter PCBs to isolate four target frequency bands (25, 30, 35 and 40 kHz) from amplified hydrophone signals, feeding an ADC front end to trigger operations.
+<Finding title="Hydrophone filters">
+The submarine listens for four target frequencies through its hydrophones: 25, 30, 35 and 40 kHz. I designed a band-pass filter for each one, on a shared board with my teammates' preamplifier and ADC.
+
+Each filter is a Sallen-Key high-pass stage, a buffer and a Sallen-Key low-pass stage. I also designed the input filters that follow, where a transformer turns each signal into a differential pair for an LTC2171 ADC.
 </Finding>
 
-<Finding title="Boost converter board">
-Designed a 2-layer boost converter PCB stepping the battery's 5 V up to 12 V at 2 A to drive an additional motor on the submarine.
+<Finding title="Boost converter">
+A 2-layer board that steps 5 V up to 12 V, designed to supply 2 A to an additional motor on the submarine. It uses an LT1370, a 500 kHz converter with a built-in 6 A switch.
 </Finding>
