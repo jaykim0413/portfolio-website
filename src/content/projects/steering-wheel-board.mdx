@@ -71,9 +71,9 @@ The 24 V input has a resistor, a capacitor and a TVS diode. The resistor is spl
 <Finding title="2026–27 Dashboard PCB">
 The dashboard was a team design. I worked on its early design and its steering wheel interface:
 
-- **Architecture.** The high-level design of the dash and steering wheel as one system.
-- **Linux node.** The decision to put a Linux computer on the dash.
-- **Display.** The trade study to select the dash display.
+- **Architecture.** We considered giving the wheel its own microcontroller, but that meant one more board to flash, validate and service during our busiest months. Instead, the wheel only handles inputs, and the dash does all the processing.
+- **Linux node.** We split the dash to keep car-critical functions separate. A microcontroller handles the e-stop and the switches for torque vectoring, traction control, ready-to-drive and regenerative braking. A Raspberry Pi CM5 runs the display and live telemetry.
+- **Display.** We compared 15 models. For sunlight, we wanted optical bonding and a brighter screen than our previous one. It also had to be at least 5 inches and use MIPI, since HDMI is bulkier and harder to integrate. We chose a 5-inch Riverdi display.
 - **Steering wheel interface.** The dash uses the same LTC6820 and HM2113ZNL transformer as the wheel, to convert isoSPI back to SPI for its microcontroller. A four-pin connector carries the link and the wheel's 24 V supply.
 
 <div slot="figure" class="grid gap-y-8">
