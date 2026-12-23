@@ -20,10 +20,22 @@ import renderAngled from '../../assets/steering-wheel-board/render-angled.webp';
 import renderButtons from '../../assets/steering-wheel-board/render-buttons.webp';
 import renderElectronics from '../../assets/steering-wheel-board/render-electronics.webp';
 
-<Finding title="2026–27 board">
+<Finding title="2026–27 Steering Wheel Board">
 I designed the entire board, schematic and layout, in Altium Designer.
 
-The board follows the shape of the steering wheel, with eight buttons on one side and most of the electronics along the bottom edge of the other. It takes a 24 V rail from the power distribution board by way of the dash, and an onboard buck converter steps that down to 3.3 V. These are 3D renders.
+The board follows the shape of the steering wheel, with eight buttons on one side and most of the electronics along the bottom edge of the other. These are 3D renders.
+
+### GPIO Expander (MAX22190)
+
+The MAX22190 is an eight-channel digital input chip, with one channel for each button. It reads all eight and reports their states over SPI.
+
+### isoSPI
+
+The wheel communicates with the dash over isoSPI. A transceiver converts the SPI signals into differential pulses, which pass through a pulse transformer and travel over a single twisted pair. The transformer also isolates the link electrically.
+
+### 3V3 Buck Converter
+
+The board takes a 24 V rail from the power distribution board by way of the dash. An onboard buck converter steps it down to 3.3 V.
 
 <div slot="figure" class="grid gap-x-6 gap-y-8 sm:grid-cols-2">
   <div class="sm:col-span-2">
@@ -37,7 +49,7 @@ The board follows the shape of the steering wheel, with eight buttons on one sid
 <Finding title="LTspice simulations">
 The wheel connects to the dash through a quick disconnect and a harness. Early in the 2026–27 design, I set up LTspice tests for hot-plugging, SPI signal integrity, ESD and short circuits. The harness hadn't been measured, so its values are swept.
 
-At that point, the wheel took 3.3 V directly from the dash. The current board makes its own 3.3 V from 24 V, so the hot-plug and short-circuit results below apply to the earlier version.
+At that point, the wheel used two TXE8124-Q1 I/O expanders over plain SPI and took 3.3 V directly from the dash. The results below apply to that earlier version, not the current board.
 </Finding>
 
 <Finding title="Hot-plug">
