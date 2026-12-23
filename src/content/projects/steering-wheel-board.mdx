@@ -70,7 +70,7 @@ The 24 V input has a resistor, a capacitor and a TVS diode. The resistor is spl
 </Finding>
 
 <Finding title="2026–27 Dashboard PCB">
-The dashboard was a team design. I worked on its early design and its steering wheel interface:
+This 4-layer, high-speed board is the first fully custom dashboard PCB in our team's history. It was a team design, and I worked on its early design and its steering wheel interface:
 
 - **Architecture.** We considered giving the wheel its own microcontroller, but that meant one more board to flash, validate and service during our busiest months. Instead, the wheel only handles inputs, and the dash does all the processing.
 - **Linux node.** We split the dash to keep car-critical functions separate. A microcontroller handles the e-stop and the switches for torque vectoring, traction control, ready-to-drive and regenerative braking. A Raspberry Pi CM5 runs the display and live telemetry.
