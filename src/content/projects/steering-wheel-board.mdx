@@ -27,15 +27,17 @@ The board follows the shape of the steering wheel, with eight buttons on one sid
 
 ### GPIO Expander (MAX22190)
 
-The MAX22190 is an eight-channel digital input chip, with one channel for each button. It reads all eight and reports their states over SPI.
+The MAX22190 is an eight-channel digital input chip, with one channel for each button. Each button switches 24 V into its channel through a 1.5 kΩ resistor, and two SMDA24C TVS arrays protect the lines from ESD.
+
+Debouncing is set in firmware through the chip's input filter registers, so the board has no debounce circuits. The chip reports the button states over SPI.
 
 ### isoSPI
 
-The wheel communicates with the dash over isoSPI. A transceiver converts the SPI signals into differential pulses, which pass through a pulse transformer and travel over a single twisted pair. The transformer also isolates the link electrically.
+An LTC6820 converts the SPI signals into differential pulses, which pass through an HM2113ZNL transformer and travel to the dash over a single pair of wires. The transformer also isolates the link electrically. With two wires for data and two for power, the wheel only needs a four-pin connector.
 
 ### 3V3 Buck Converter
 
-The board takes a 24 V rail from the power distribution board by way of the dash. An onboard buck converter steps it down to 3.3 V.
+The wheel gets 24 V from the power distribution board by way of the dash. An LMR23630 buck converter steps it down to 3.3 V, with four 22 µF ceramic capacitors on the output. At the 24 V input, two 7.5 Ω series resistors limit inrush current and an SMF24A TVS diode clamps voltage spikes.
 
 <div slot="figure" class="grid gap-x-6 gap-y-8 sm:grid-cols-2">
   <div class="sm:col-span-2">
