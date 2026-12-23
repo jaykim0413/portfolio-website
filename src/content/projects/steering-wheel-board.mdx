@@ -20,6 +20,7 @@ import renderAngled from '../../assets/steering-wheel-board/render-angled.webp';
 import renderButtons from '../../assets/steering-wheel-board/render-buttons.webp';
 import renderElectronics from '../../assets/steering-wheel-board/render-electronics.webp';
 import dashFront from '../../assets/dashboard/render-front.webp';
+import dashBack from '../../assets/dashboard/render-back.webp';
 import dashIsospi from '../../assets/dashboard/render-isospi.webp';
 import rippleTwoCeramics from '../../assets/steering-wheel-board/ripple-two-ceramics.webp';
 
@@ -77,8 +78,9 @@ The dashboard was a team design. I worked on its early design and its steering w
 - **Steering wheel interface.** The dash uses the same LTC6820 and HM2113ZNL transformer as the wheel, to convert isoSPI back to SPI for its microcontroller. A four-pin connector carries the link and the wheel's 24 V supply.
 
 <div slot="figure" class="grid gap-y-8">
-  <Photo src={dashFront} alt="3D render of a wide white circuit board with toggle switches on the left and a green compute module in the middle." caption="3D render of the dashboard PCB." ratio="2000 / 634" sizes="(min-width: 64rem) 40rem, 90vw" />
-  <Photo src={dashIsospi} alt="Close-up render of a black pulse transformer beside a small chip and its resistors and capacitors." caption="The steering wheel interface on the back, with the isoSPI transformer and the LTC6820 to its right." ratio="680 / 265" sizes="(min-width: 64rem) 40rem, 90vw" />
+  <Photo src={dashFront} alt="3D render of a wide white circuit board with toggle switches on the left and a green compute module in the middle." caption="3D render of the front, with the Raspberry Pi CM5 in green." ratio="1950 / 610" sizes="(min-width: 64rem) 40rem, 90vw" />
+  <Photo src={dashBack} alt="3D render of the back of the same board, with chips, a battery holder and connectors." caption="3D render of the back." ratio="1950 / 610" sizes="(min-width: 64rem) 40rem, 90vw" />
+  <Photo src={dashIsospi} alt="Close-up render of a black pulse transformer beside a small chip and its resistors and capacitors." caption="Close-up of the steering wheel interface on the back, with the isoSPI transformer and the LTC6820 to its right." ratio="680 / 265" sizes="(min-width: 64rem) 40rem, 90vw" />
 </div>
 </Finding>
 
