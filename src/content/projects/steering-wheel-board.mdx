@@ -15,12 +15,28 @@ links:
 ---
 import Finding from '../../components/Finding.astro';
 import Bars from '../../components/Bars.astro';
+import Photo from '../../components/Photo.astro';
+import renderAngled from '../../assets/steering-wheel-board/render-angled.webp';
+import renderButtons from '../../assets/steering-wheel-board/render-buttons.webp';
+import renderElectronics from '../../assets/steering-wheel-board/render-electronics.webp';
 
 <Finding title="Steering wheel and dashboard boards">
 - Designed the schematic and PCB layout for the steering wheel and dashboard boards.
 - Manufactured the steering wheel PCB and validated power delivery (rail stability, ripple, load response) on the bench.
 - Verified quadrature-encoder PWM signals (duty cycle, phase offset, signal integrity).
 - Wrote steering wheel firmware in embedded C on STM32, establishing CAN communication and encoder processing.
+</Finding>
+
+<Finding title="2026–27 board">
+The current design, laid out in Altium Designer. The board follows the shape of the steering wheel, with eight buttons on one side and most of the electronics along the bottom edge of the other. These are 3D renders.
+
+<div slot="figure" class="grid gap-x-6 gap-y-8 sm:grid-cols-2">
+  <div class="sm:col-span-2">
+    <Photo src={renderAngled} alt="3D render of a black U-shaped circuit board with gold mounting holes, seen at an angle, with components along its bottom edge." caption="Angled view of the electronics side." ratio="2000 / 1520" sizes="(min-width: 64rem) 40rem, 90vw" />
+  </div>
+  <Photo src={renderElectronics} alt="3D render of the board from straight on, showing the electronics side." caption="Electronics side." ratio="1600 / 1180" />
+  <Photo src={renderButtons} alt="3D render of the board's other side, with four gray buttons on each arm." caption="Button side." ratio="1600 / 1180" />
+</div>
 </Finding>
 
 <Finding title="Simulations for the 2026–27 board">
