@@ -1,0 +1,103 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+
+const activities = [
+  {
+    title: 'Steering wheel board and software team member', org: 'Illini Electric Motorsports', when: 'Aug 2025 – present',
+    points: [
+      'Designed the schematic and PCB layout for the steering wheel and dashboard boards.',
+      'Built the steering wheel PCB and validated rail stability, ripple and load response on the bench.',
+      'Wrote STM32 firmware in embedded C for CAN communication and rotary encoder processing.',
+      'Set up LTspice tests of hot-plug, SPI termination, ESD and short-circuit behavior for the 2026–27 board.',
+    ],
+  },
+  {
+    title: 'Electrical team member', org: 'RoboSub, iRobotics', when: 'Aug 2025 – present',
+    points: [
+      'Designed 2-layer band-pass filter PCBs that isolate four hydrophone bands (25, 30, 35 and 40 kHz) ahead of an ADC.',
+      'Designed a 2-layer boost converter PCB, 5 V to 12 V at 2 A, for an additional motor.',
+    ],
+  },
+];
+const projects = [
+  {
+    title: 'Pressure Piano', org: 'ECE 145', when: 'Aug – Dec 2025',
+    points: [
+      'Built 21 analog tone generators (C3–B5) from op-amp oscillators and verified their frequencies on an oscilloscope.',
+      'Used force-sensitive resistors and an AD605 amplifier to set volume from key pressure.',
+      'Designed the control logic for multi-key detection and octave selection.',
+    ],
+  },
+  {
+    title: 'Dental X-ray segmentation', org: 'Research', when: 'Sep 2023 – Oct 2024',
+    points: [
+      'Built a segmentation pipeline in PyTorch using a U-Net with CBAM attention.',
+      'Adapted CutMix augmentation to improve generalization to an external dataset.',
+    ],
+  },
+];
+const skills = [
+  ['Programming', 'Embedded C, C++, Python, Java, Rust'],
+  ['Hardware', 'Altium Designer, KiCad, LTspice'],
+  ['Machine learning', 'PyTorch, NumPy'],
+  ['Lab', 'Oscilloscopes, bench power supplies'],
+];
+const h2 = 'border-t-2 border-ink pt-3 text-lg';
+---
+<Base title="Résumé" description="Résumé of Jay Won Kim, electrical engineering student.">
+  <div class="wrap pt-16 print:max-w-none print:p-0">
+    <header class="mb-10 print:mb-3">
+      <h1 class="wide-type text-4xl"><span class="print:hidden">Résumé</span><span class="hidden print:inline">{site.name}</span></h1>
+      <p class="mt-3 hidden text-sm print:block">
+        {[site.email, ...site.links.slice(0, 2).map((l) => l.url.replace(/^https:\/\/(www\.)?/, ''))].filter(Boolean).join('  |  ')}
+      </p>
+      <p class="no-print mt-3 text-muted">Print this page to get a clean paper or PDF copy.</p>
+    </header>
+
+    <div class="max-w-[46rem] space-y-10 leading-relaxed print:max-w-none print:space-y-3 print:leading-snug">
+      <section>
+        <h2 class={h2}>Education</h2>
+        <div class="mt-3 flex flex-wrap justify-between gap-x-6">
+          <h3>University of Illinois Urbana-Champaign</h3><p class="text-muted">Expected 2029</p>
+        </div>
+        <p>B.S. in Electrical Engineering, minors in Psychology and Semiconductor Engineering</p>
+        <p>GPA 4.00 / 4.00</p>
+      </section>
+
+      {[['Engineering teams', activities], ['Projects', projects]].map(([heading, entries]) => (
+        <section>
+          <h2 class={h2}>{heading as string}</h2>
+          {(entries as typeof activities).map(({ title, org, when, points }) => (
+            <div class="mt-4 break-inside-avoid print:mt-2">
+              <div class="flex flex-wrap justify-between gap-x-6">
+                <h3>{title}, <span class="font-normal">{org}</span></h3><p class="text-muted">{when}</p>
+              </div>
+              <ul class="mt-1.5 list-disc space-y-1 pl-5">{points.map((p) => <li>{p}</li>)}</ul>
+            </div>
+          ))}
+        </section>
+      ))}
+
+      <section>
+        <h2 class={h2}>Publication</h2>
+        <p class="mt-3">Kim, J.W., Bae, S. Generalized Segmentation for Maxillary Sinus and Mandibular Canal in Panoramic X-Rays. <cite>ECCV 2024 Workshops</cite>, Springer, 2025. <a class="link" href="https://doi.org/10.1007/978-3-031-91721-9_17">doi.org/10.1007/978-3-031-91721-9_17</a></p>
+      </section>
+
+      <section>
+        <h2 class={h2}>Skills</h2>
+        <dl class="mt-3 grid gap-x-6 gap-y-1 sm:grid-cols-[10rem_1fr]">
+          {skills.map(([k, v]) => <><dt class="font-semibold">{k}</dt><dd>{v}</dd></>)}
+        </dl>
+      </section>
+
+      <section>
+        <h2 class={h2}>Honors</h2>
+        <ul class="mt-3">
+          <li>James Scholar Honors: Fall 2025, Spring 2026, Fall 2026</li>
+          <li>Dean's List: Fall 2025, Spring 2026</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</Base>

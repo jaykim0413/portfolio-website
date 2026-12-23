@@ -1,0 +1,21 @@
+---
+title: Pressure Piano
+chipLabel: [Pressure Piano]
+order: 3
+summary: An electronic piano that plays louder the harder you press, with 21 analog tone generators covering three octaves.
+role: Design, build and test
+context: ECE 145 final project
+period: Aug – Dec 2025
+tools: [Op-amp oscillators, FSRs, AD605, Digital logic, Oscilloscope]
+---
+
+## How it works
+
+- **Sensing.** Force-sensitive resistors under the keys measure how hard each one is pressed, and more than one key can be played at once.
+- **Tone.** Each of the 21 notes from C3 to B5 has its own op-amp oscillator and RC network. I tuned them individually and checked their frequencies on an oscilloscope.
+- **Control.** A finite state machine selects the octave, and multiplexers and decoders route the right tones through.
+- **Volume.** An AD605 variable-gain amplifier sets the output level from the average pressure across the pressed keys.
+
+## What went wrong
+
+Most of the work was debugging a mixed-signal circuit spread over several breadboards, where noise got harder to control as more notes were added. In the final demo, the lower notes (C to E) in octaves 3 and 5 were audibly noisy.

@@ -1,0 +1,12 @@
+---
+import { site } from '../data/site';
+---
+<footer class="no-print mt-24 border-t border-rule">
+  <div class="wrap flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3 py-8 text-sm">
+    <p class="text-muted">{site.name}, Urbana-Champaign, Illinois</p>
+    <ul class="flex flex-wrap gap-x-6 gap-y-2">
+      {site.email && <li><a class="link" href={`mailto:${site.email}`}>{site.email}</a></li>}
+      {site.links.map(({ label, url }) => <li><a class="link" href={url}>{label}</a></li>)}
+    </ul>
+  </div>
+</footer>

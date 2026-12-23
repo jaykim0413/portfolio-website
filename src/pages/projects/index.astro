@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectList from '../../components/ProjectList.astro';
+import { getProjects } from '../../data/projects';
+const projects = await getProjects();
+---
+<Base title="Projects" description="Circuit board, embedded and machine learning projects by Jay Won Kim.">
+  <div class="wrap pt-16">
+    <h1 class="wide-type mb-8 text-4xl">Projects</h1>
+    <ProjectList projects={projects} />
+  </div>
+</Base>

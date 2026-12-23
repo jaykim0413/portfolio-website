@@ -1,0 +1,31 @@
+---
+title: Dental X-ray segmentation
+chipLabel: [X-ray, segmentation]
+order: 4
+summary: A deep learning model that outlines two structures surgeons need to avoid when placing dental implants. Published at an ECCV 2024 workshop.
+role: First author
+context: BioImage Computing Workshop, ECCV 2024
+period: Sep 2023 – Oct 2024
+tools: [PyTorch, U-Net, CBAM, NumPy]
+links:
+  - label: Read the paper
+    url: https://doi.org/10.1007/978-3-031-91721-9_17
+---
+
+## The problem
+
+Panoramic X-rays are a common first look before implant surgery. The maxillary sinus and the mandibular canal matter most for planning, and both are hard to outline reliably.
+
+## The approach
+
+- **Data.** We built a labeled dataset of panoramic X-rays for the two structures.
+- **Model.** We added a Convolutional Block Attention Module (CBAM) to a U-Net. The attention step reduced false positives.
+- **Generalization.** We tested on a separate open dataset, then adapted the CutMix augmentation to this task, which reduced false negatives.
+
+## The result
+
+The model had the best test performance of those we compared on our dataset, and it held up on the external one.
+
+## Citation
+
+Kim, J.W., Bae, S. (2025). Generalized Segmentation for Maxillary Sinus and Mandibular Canal in Panoramic X-Rays. In: Computer Vision – ECCV 2024 Workshops. Lecture Notes in Computer Science, vol 15638. Springer, Cham.

@@ -1,0 +1,21 @@
+---
+title: RoboSub filter and power boards
+chipLabel: [RoboSub boards]
+order: 2
+summary: Two PCBs for an autonomous submarine. One separates hydrophone signals by frequency, and the other powers an extra motor.
+role: Electrical team member
+context: RoboSub, iRobotics
+period: Aug 2025 – present
+tools: [KiCad, Analog filters, Power electronics]
+links:
+  - label: Team electrical repository
+    url: https://github.com/illini-robosub/Electrical-Robosub
+---
+
+## Hydrophone filter board
+
+The submarine listens for underwater pingers through hydrophones. I designed 2-layer band-pass filter boards that take the amplified signal and isolate four bands, at 25, 30, 35 and 40 kHz. The outputs feed an ADC front end, so the sub can trigger an operation when it hears a particular frequency.
+
+## Boost converter board
+
+I also designed a 2-layer boost converter that steps 5 V up to 12 V at 2 A, to drive an additional motor.

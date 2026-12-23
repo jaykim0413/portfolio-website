@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import Board from '../components/Board.astro';
+import ProjectList from '../components/ProjectList.astro';
+import { getProjects } from '../data/projects';
+import { site } from '../data/site';
+const projects = await getProjects();
+---
+<Base>
+  <section class="on-mask bg-mask text-silk">
+    <div class="wrap grid items-end gap-x-12 lg:grid-cols-[1fr_1.15fr]">
+      <div class="py-16 lg:self-center lg:py-20">
+        <h1 class="wide-type text-[clamp(2.5rem,6vw,4rem)]">{site.name}</h1>
+        <p class="mt-5 max-w-[30rem] text-xl leading-snug">
+          I design circuit boards and write the firmware that runs on them. I study electrical engineering at the University of Illinois Urbana-Champaign.
+        </p>
+        <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-3">
+          <li><a class="block bg-pad px-4 py-2 font-semibold text-ink hover:bg-silk" href="/resume">Résumé</a></li>
+          {site.links.slice(0, 2).map(({ label, url }) => (
+            <li><a class="block py-2 underline decoration-pad underline-offset-4 hover:decoration-2" href={url}>{label}</a></li>
+          ))}
+        </ul>
+      </div>
+      <div class="hidden pt-10 lg:block"><Board projects={projects} /></div>
+    </div>
+    <div class="fingers" aria-hidden="true"></div>
+  </section>
+
+  <section class="wrap pt-20">
+    <h2 class="mb-6 text-3xl">Projects</h2>
+    <ProjectList projects={projects} heading="h3" />
+  </section>
+</Base>

@@ -1,0 +1,22 @@
+---
+import { nav, site } from '../data/site';
+const path = Astro.url.pathname;
+---
+<header class="on-mask no-print bg-mask text-silk">
+  <div class="wrap flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1 py-4">
+    <a href="/" class="py-1 font-semibold">{site.name}</a>
+    <nav aria-label="Main">
+      <ul class="flex gap-6">
+        {nav.map(({ label, href }) => (
+          <li>
+            <a
+              href={href}
+              aria-current={path.startsWith(href) ? 'page' : undefined}
+              class="block border-b-2 border-transparent py-1 hover:border-pad aria-[current=page]:border-pad"
+            >{label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,18 @@
+export const site = {
+  name: 'Jay Won Kim',
+  description:
+    'Electrical engineering student at the University of Illinois Urbana-Champaign, working on circuit boards and embedded systems.',
+  /** Shown in the footer and on the résumé once set. */
+  email: null as string | null,
+  links: [
+    { label: 'GitHub', url: 'https://github.com/jaykim0413' },
+    { label: 'LinkedIn', url: 'https://www.linkedin.com/in/jay-won-kim-947652310' },
+    { label: 'Google Scholar', url: 'https://scholar.google.com/citations?user=etPr_qIAAAAJ' },
+  ],
+};
+
+export const nav = [
+  { label: 'Projects', href: '/projects' },
+  { label: 'About', href: '/about' },
+  { label: 'Résumé', href: '/resume' },
+];
