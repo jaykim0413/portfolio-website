@@ -19,6 +19,8 @@ import Photo from '../../components/Photo.astro';
 import renderAngled from '../../assets/steering-wheel-board/render-angled.webp';
 import renderButtons from '../../assets/steering-wheel-board/render-buttons.webp';
 import renderElectronics from '../../assets/steering-wheel-board/render-electronics.webp';
+import dashFront from '../../assets/dashboard/render-front.webp';
+import dashIsospi from '../../assets/dashboard/render-isospi.webp';
 import rippleTwoCeramics from '../../assets/steering-wheel-board/ripple-two-ceramics.webp';
 
 <Finding title="2026–27 Steering Wheel Board">
@@ -63,6 +65,20 @@ An electrolytic output capacitor increased power draw and noise on the 3.3 V ra
 
 The 24 V input has a resistor, a capacitor and a TVS diode. The resistor is split into two 7.5 Ω parts, because a single one would have dissipated too much power.
 </div>
+</div>
+</Finding>
+
+<Finding title="2026–27 Dashboard PCB">
+The dashboard was a team design. I worked on its early design and its steering wheel interface:
+
+- **Architecture.** The high-level design of the dash and steering wheel as one system.
+- **Linux node.** The decision to put a Linux computer on the dash.
+- **Display.** The trade study to select the dash display.
+- **Steering wheel interface.** The dash uses the same LTC6820 and HM2113ZNL transformer as the wheel, to convert isoSPI back to SPI for its microcontroller. A four-pin connector carries the link and the wheel's 24 V supply.
+
+<div slot="figure" class="grid gap-y-8">
+  <Photo src={dashFront} alt="3D render of a wide white circuit board with toggle switches on the left and a green compute module in the middle." caption="3D render of the dashboard PCB." ratio="2000 / 634" sizes="(min-width: 64rem) 40rem, 90vw" />
+  <Photo src={dashIsospi} alt="Close-up render of a black pulse transformer beside a small chip and its resistors and capacitors." caption="The steering wheel interface on the back, with the isoSPI transformer and the LTC6820 to its right." ratio="680 / 265" sizes="(min-width: 64rem) 40rem, 90vw" />
 </div>
 </Finding>
 
