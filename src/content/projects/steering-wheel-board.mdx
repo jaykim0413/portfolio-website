@@ -26,13 +26,12 @@ I designed the entire board, schematic and layout, in Altium Designer.
 
 The board follows the shape of the steering wheel, with eight buttons on one side and most of the electronics along the bottom edge of the other. These are 3D renders.
 
-<div slot="figure" class="grid gap-x-6 gap-y-8 sm:grid-cols-2">
-  <div class="sm:col-span-2">
-    <Photo src={renderAngled} alt="3D render of a black U-shaped circuit board with gold mounting holes, seen at an angle, with components along its bottom edge." caption="Angled view of the electronics side." ratio="2000 / 1520" sizes="(min-width: 64rem) 40rem, 90vw" />
-  </div>
-  <Photo src={renderElectronics} alt="3D render of the board from straight on, showing the electronics side." caption="Electronics side." ratio="1600 / 1180" />
-  <Photo src={renderButtons} alt="3D render of the board's other side, with four gray buttons on each arm." caption="Button side." ratio="1600 / 1180" />
+<div class="grid grid-cols-2 gap-x-5 pt-4">
+  <Photo src={renderElectronics} alt="3D render of the board from straight on, showing the electronics side." caption="Electronics side." ratio="1600 / 1180" sizes="(min-width: 64rem) 15rem, 45vw" />
+  <Photo src={renderButtons} alt="3D render of the board's other side, with four gray buttons on each arm." caption="Button side." ratio="1600 / 1180" sizes="(min-width: 64rem) 15rem, 45vw" />
 </div>
+
+<Photo slot="figure" src={renderAngled} alt="3D render of a black U-shaped circuit board with gold mounting holes, seen at an angle, with components along its bottom edge." caption="Angled view of the electronics side." ratio="2000 / 1520" sizes="(min-width: 64rem) 40rem, 90vw" />
 
 <div slot="below" class="grid gap-x-12 gap-y-8 lg:grid-cols-3">
 <div class="prose">
