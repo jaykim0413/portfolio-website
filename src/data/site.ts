@@ -1,5 +1,7 @@
 export const site = {
   name: 'Jay Won Kim',
+  /** Shown in browser tabs, search results and link previews. */
+  title: 'Jay W. Kim',
   description:
     'Electrical engineering student at the University of Illinois Urbana-Champaign, working on circuit boards and embedded systems.',
   /** Shown in the footer and on the printed résumé. */
