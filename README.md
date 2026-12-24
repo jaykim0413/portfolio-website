@@ -4,7 +4,7 @@ Jay Won Kim's portfolio, built with [Astro](https://astro.build), Tailwind CSS a
 
 ## Commands
 
-Needs Node 22.
+Needs Node 26.
 
 | Command | What it does |
 |---|---|
