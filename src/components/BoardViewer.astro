@@ -1,0 +1,88 @@
+---
+/** A picture of a board that turns into an interactive 3D model when someone asks for it. */
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+interface Props {
+  /** Path of the GLB model in public/. Meshes are named after their part, such as U1__0. */
+  model: string;
+  poster: ImageMetadata;
+  alt: string;
+  caption: string;
+  /** What to show when a part is clicked, by exact reference or by its letters, such as R. */
+  parts: Record<string, string>;
+}
+const { model, poster, alt, caption, parts } = Astro.props;
+const views = [['angle', 'Angle'], ['front', 'Electronics'], ['back', 'Buttons']];
+---
+<figure>
+  <board-viewer data-model={model} data-parts={JSON.stringify(parts)}>
+    <div class="stage" data-stage>
+      <Image src={poster} alt={alt} widths={[480, 800, 1280]} sizes="(min-width: 64rem) 40rem, 90vw" class="poster" />
+      <button class="open" type="button" data-open>View in 3D</button>
+    </div>
+    <div class="bar" data-bar hidden>
+      <div class="views" role="group" aria-label="View">
+        {views.map(([view, label]) => <button type="button" data-view={view}>{label}</button>)}
+        <button type="button" data-turn="-30" aria-label="Turn left">←</button>
+        <button type="button" data-turn="30" aria-label="Turn right">→</button>
+      </div>
+      <p data-label aria-live="polite">Drag to turn, scroll or pinch to zoom, and click a part to see what it is.</p>
+    </div>
+  </board-viewer>
+  <figcaption class="mt-3 text-sm leading-normal text-muted">{caption}</figcaption>
+</figure>
+
+<style>
+  .stage { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #dfe5e1; }
+  .poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .stage :global(canvas) { position: absolute; inset: 0; cursor: grab; touch-action: none; }
+  .stage :global(canvas:active) { cursor: grabbing; }
+  .open { position: absolute; right: 1rem; bottom: 1rem; padding: 0.5rem 1rem; background: var(--color-pad); color: var(--color-ink); font-weight: 600; cursor: pointer; }
+  .open:hover { background: var(--color-silk); }
+  .open:disabled { cursor: default; background: var(--color-silk); }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; margin-top: 0.75rem; }
+  .bar[hidden] { display: none; }
+  .bar p { flex: 1 1 16rem; min-height: 3em; display: flex; align-items: center; font-size: 0.95rem; line-height: 1.5; }
+  .views { display: flex; border: 1px solid var(--color-rule); }
+  .views button { padding: 0.4rem clamp(0.5rem, 2.4vw, 0.8rem); font-size: 0.95rem; cursor: pointer; }
+  .views button + button { border-left: 1px solid var(--color-rule); }
+  .views button:hover { background: var(--color-rule); }
+</style>
+
+<script>
+  class BoardViewer extends HTMLElement {
+    connectedCallback() {
+      const find = <T extends HTMLElement>(name: string) => this.querySelector<T>(`[data-${name}]`)!;
+      const open = find<HTMLButtonElement>('open');
+      const label = find('label');
+      const hint = label.textContent;
+      const parts: Record<string, string> = JSON.parse(this.dataset.parts!);
+      open.addEventListener('click', async () => {
+        open.disabled = true;
+        open.textContent = 'Loading…';
+        try {
+          const { createViewer } = await import('../scripts/board-viewer');
+          const viewer = await createViewer(find('stage'), {
+            model: this.dataset.model!,
+            onSelect: (ref) => {
+              const what = ref && (parts[ref] ?? parts[ref.replace(/\d+$/, '')]);
+              label.textContent = ref ? [ref.replace('_', ' '), what].filter(Boolean).join(': ') : hint;
+            },
+          });
+          this.querySelector('img')?.remove();
+          open.remove();
+          find('bar').hidden = false;
+          this.querySelectorAll<HTMLElement>('[data-view]').forEach((button) =>
+            button.addEventListener('click', () => viewer.show(button.dataset.view as 'angle' | 'front' | 'back')));
+          this.querySelectorAll<HTMLElement>('[data-turn]').forEach((button) =>
+            button.addEventListener('click', () => viewer.turn(Number(button.dataset.turn))));
+        } catch {
+          open.textContent = "Couldn't load the 3D view. Try again";
+          open.disabled = false;
+        }
+      });
+    }
+  }
+  customElements.define('board-viewer', BoardViewer);
+</script>

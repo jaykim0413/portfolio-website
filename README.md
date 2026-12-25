@@ -26,6 +26,8 @@ Project pages are built from `Finding` sections: a heading, the text, and an opt
 
 Set `kind: project` to draw an entry as a chip, or `kind: paper` to draw it as a book. The home page board has room for four chips and one book, so a second paper needs a new layout. Anything beyond that still appears in the lists.
 
+`BoardViewer` shows a picture that becomes a 3D model when someone clicks it. The model is a GLB file in `public/models/`, made from the board's STEP file, with its Gerber layers as textures. Each mesh is named after its part (`U1__0`), which is how clicking a part finds its label. The design files themselves aren't in this repo.
+
 ## Fonts
 
 Apple devices use their built-in Avenir Next. Avenir needs a paid licence to embed, so everyone else gets Nunito Sans, which is bundled.

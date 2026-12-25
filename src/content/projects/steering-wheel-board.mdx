@@ -15,6 +15,7 @@ links:
 ---
 import Finding from '../../components/Finding.astro';
 import Bars from '../../components/Bars.astro';
+import BoardViewer from '../../components/BoardViewer.astro';
 import Photo from '../../components/Photo.astro';
 import renderAngled from '../../assets/steering-wheel-board/render-angled.webp';
 import renderButtons from '../../assets/steering-wheel-board/render-buttons.webp';
@@ -34,7 +35,26 @@ The board follows the shape of the steering wheel, with eight buttons on one sid
   <Photo src={renderButtons} alt="3D render of the board's other side, with four gray buttons on each arm." caption="Button side." ratio="1600 / 1180" sizes="(min-width: 64rem) 15rem, 45vw" />
 </div>
 
-<Photo slot="figure" src={renderAngled} alt="3D render of a black U-shaped circuit board with gold mounting holes, seen at an angle, with components along its bottom edge." caption="Angled view of the electronics side." ratio="2000 / 1520" sizes="(min-width: 64rem) 40rem, 90vw" />
+<BoardViewer
+  slot="figure"
+  model="/models/steering-wheel-board.glb"
+  poster={renderAngled}
+  alt="3D render of a black U-shaped circuit board with gold mounting holes, seen at an angle, with components along its bottom edge."
+  caption="3D model of the board, exported from Altium Designer."
+  parts={{
+    U1: 'MAX22190, the digital input chip that reads the buttons',
+    U3: 'LTC6820, which converts SPI to isoSPI',
+    T1: 'HM2113ZNL transformer, which isolates the isoSPI link',
+    L1: 'buck converter inductor',
+    TP_GND: 'ground test point',
+    TP_24V: '24 V test point',
+    TP_3V3: '3.3 V test point',
+    S: 'push button',
+    R: 'resistor',
+    C: 'capacitor',
+    D: 'diode',
+  }}
+/>
 
 <div slot="below" class="grid gap-x-12 gap-y-8 lg:grid-cols-3">
 <div class="prose">
